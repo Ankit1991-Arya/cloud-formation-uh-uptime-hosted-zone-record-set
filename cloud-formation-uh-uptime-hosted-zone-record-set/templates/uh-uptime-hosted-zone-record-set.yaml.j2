@@ -1,0 +1,85 @@
+AWSTemplateFormatVersion: 2010-09-09
+Transform: 'AWS::LanguageExtensions'
+Description: 'CXone uh-uptime-hosted-zone-record-set stack'
+
+Parameters:
+  HostedZoneId:
+    Type: 'AWS::SSM::Parameter::Value<String>'
+    Default: '/uptime/hostedzone/id'
+    
+Mappings:
+  Environments:
+    dev-mon-global:
+      DomainSuffix: "oregon"
+      VPCEndpoint: "vpce-svc-0cf853edab7b48a5c.us-west-2.vpce.amazonaws.com"
+ 
+    dev-de-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+ 
+    test-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+    
+    test-de-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    perf-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+    
+    perf-de-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    staging-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    staging-de-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+    
+    #Production environments
+    prod-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    prod-de-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    prod-frm-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    prod-ausov1-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    prod-eusov1-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+    
+    prod-eusov1-ie-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+    prod-uksov1-mon-global:
+      DomainSuffix: "frankfurt"
+      VPCEndpoint: "vpce-svc-0b1dc0c53edea0e23.eu-central-1.vpce.amazonaws.com"
+
+Resources:
+  UptimeRegionalDNSRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub
+        - "mon-glb-uptime-${Suffix}.service.nicecxone-dev.com"
+        - Suffix: !FindInMap [Environments, !Ref {{profile}}, DomainSuffix]
+      Type: CNAME
+      TTL: 300
+      ResourceRecords:
+        - !FindInMap [Environments, !Ref {{profile}}, VPCEndpoint]
+ 

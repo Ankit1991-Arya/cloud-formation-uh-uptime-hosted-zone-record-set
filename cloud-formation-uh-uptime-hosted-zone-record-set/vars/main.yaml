@@ -1,0 +1,6 @@
+template_qualified_name: "uh-uptime-hosted-zone-record-set"
+stack_prefix: "{{profile}}"
+stack_name:   "{{stack_prefix}}-{{template_qualified_name}}"
+s3_directory: "{{template_qualified_name}}"
+source_dir:   "{{workspace}}"
+template:     "{{stack_name}}-template-{{revision}}.yml"
